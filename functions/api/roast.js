@@ -142,7 +142,11 @@ export async function onRequestPost({ request, env }) {
     const mode = MODES.includes(body.mode) ? body.mode : "savage";
 
     // Step 1: vision model describes the photo.
-    const vision = await env.AI.run("@cf/llava-hf/llava-1.5-7b-hf", {
+    // 2026-11-27: llava-1.5-7b-hf was deprecated by Cloudflare on 2026-11-20
+    // (error 5028) and every roast failed until the pin moved to
+    // llama-3.2-11b-vision-instruct (same {image, prompt} input shape,
+    // returns {response} — handled by the reader below).
+    const vision = await env.AI.run("@cf/meta/llama-3.2-11b-vision-instruct", {
       image: imageBytes,
       prompt: VISION_PROMPT,
     });
